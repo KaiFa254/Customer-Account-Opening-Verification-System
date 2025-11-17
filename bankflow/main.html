@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankFlow - Banking Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a3a5f;
+            --secondary: #2c5aa0;
+            --accent: #4a8cff;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --sidebar-bg: #1a3a5f;
+            --sidebar-width: 280px;
+            --gradient-primary: linear-gradient(135deg, #1a3a5f 0%, #2c5aa0 100%);
+            --gradient-secondary: linear-gradient(135deg, #2c5aa0 0%, #4a8cff 100%);
+            --gradient-accent: linear-gradient(135deg, #4a8cff 0%, #6ba8ff 100%);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            transition: var(--transition);
+        }
+        
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .user-info {
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .user-role {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-transform: capitalize;
+        }
+        
+        .sidebar-nav {
+            padding: 20px 0;
+        }
+        
+        .nav-item {
+            margin-bottom: 5px;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 14px 24px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+        
+        .nav-link i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .nav-link.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border-left-color: var(--accent);
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 0;
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+        
+        .top-header {
+            background: white;
+            padding: 16px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .auth-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .auth-section span {
+            font-weight: 500;
+        }
+        
+        .user-display {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        
+        .user-display-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .user-display-role {
+            font-size: 0.85rem;
+            color: #666;
+            text-transform: capitalize;
+        }
+        
+        .container {
+            padding: 30px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-secondary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(42, 139, 242, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(42, 139, 242, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(40, 167, 69, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+        }
+        
+        .card-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-header i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(74, 140, 255, 0.1);
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .form-col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 250px;
+        }
+        
+        .error {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .error i {
+            margin-right: 5px;
+        }
+        
+        .success {
+            color: var(--success);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .success i {
+            margin-right: 5px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .status i {
+            margin-right: 5px;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-verified {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .search-container {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .search-container input {
+            flex: 1;
+            margin-right: 10px;
+        }
+        
+        .filter-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(3px);
+        }
+        
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 600px;
+            padding: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transform: scale(0.9);
+            animation: zoomIn 0.3s ease forwards;
+        }
+        
+        @keyframes zoomIn {
+            to { transform: scale(1); }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            transition: var(--transition);
+        }
+        
+        .close-btn:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+        
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .alert i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .audit-log {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .log-entry {
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+        }
+        
+        .log-entry:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+        
+        .log-time {
+            font-size: 0.8rem;
+            color: #777;
+            margin-bottom: 5px;
+        }
+        
+        .log-action {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-secondary);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 24px;
+            font-weight: 800;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-secondary);
+            border-radius: 2px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-buttons .btn {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        
+        /* EMI Calculator Styles */
+        .emi-calculator {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .emi-result {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .emi-result.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .emi-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+        
+        .emi-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .emi-detail-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+                overflow: visible;
+            }
+            
+            .sidebar-header {
+                padding: 20px 10px;
+            }
+            
+            .logo span, .user-info {
+                display: none;
+            }
+            
+            .logo {
+                justify-content: center;
+            }
+            
+            .logo i {
+                margin-right: 0;
+                font-size: 1.5rem;
+            }
+            
+            .nav-link span {
+                display: none;
+            }
+            
+            .nav-link {
+                justify-content: center;
+                padding: 16px;
+            }
+            
+            .nav-link i {
+                margin-right: 0;
+                font-size: 1.3rem;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+            
+            .nav-link.active::after {
+                content: attr(data-title);
+                position: absolute;
+                left: 100%;
+                top: 50%;
+                transform: translateY(-50%);
+                background: var(--sidebar-bg);
+                color: white;
+                padding: 8px 12px;
+                border-radius: 4px;
+                white-space: nowrap;
+                margin-left: 10px;
+                font-size: 0.9rem;
+                box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .sidebar-header {
+                padding: 15px;
+            }
+            
+            .logo span, .user-info {
+                display: block;
+            }
+            
+            .logo {
+                justify-content: flex-start;
+            }
+            
+            .logo i {
+                margin-right: 10px;
+            }
+            
+            .nav-link span {
+                display: inline;
+            }
+            
+            .nav-link {
+                justify-content: flex-start;
+                padding: 14px 24px;
+            }
+            
+            .nav-link i {
+                margin-right: 12px;
+            }
+            
+            .form-col {
+                flex: 100%;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .filter-container {
+                flex-direction: column;
+            }
+            
+            .emi-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .auth-section {
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                <span>BankFlow</span>
+            </div>
+            <div class="user-info">
+                <div class="user-name" id="sidebar-user-name">Loading...</div>
+                <div class="user-role" id="sidebar-user-role">Loading...</div>
+            </div>
+        </div>
+        
+        <div class="sidebar-nav">
+            <div class="nav-item">
+                <a href="#" class="nav-link active" data-page="dashboard" data-title="Dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link" data-page="open-account" data-title="Open Account">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Open Account</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link" data-page="view-accounts" data-title="View Accounts">
+                    <i class="fas fa-list-alt"></i>
+                    <span>View Accounts</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link" data-page="emi-calculator" data-title="EMI Calculator">
+                    <i class="fas fa-calculator"></i>
+                    <span>EMI Calculator</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link" data-page="audit-logs" data-title="Audit Logs">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Audit Logs</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-header">
+            <div class="page-title" id="current-page-title">Dashboard</div>
+            <div class="auth-section">
+                <div class="user-display">
+                    <div class="user-display-name" id="user-display-name">Loading...</div>
+                    <div class="user-display-role" id="user-display-role">Loading...</div>
+                </div>
+                <button id="logout-btn" class="btn btn-danger"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page active">
+                <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-chart-bar"></i> Account Statistics</div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                            <h3 id="total-accounts">0</h3>
+                            <p>Total Accounts</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                            <h3 id="pending-accounts">0</h3>
+                            <p>Pending Verification</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                            <h3 id="verified-accounts">0</h3>
+                            <p>Verified Accounts</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-thumbs-up"></i></div>
+                            <h3 id="approved-accounts">0</h3>
+                            <p>Approved Accounts</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-history"></i> Recent Activity</div>
+                    <div id="recent-activity" class="audit-log">
+                        <!-- Recent activity will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Open Account Page -->
+            <div id="open-account-page" class="page">
+                <h1><i class="fas fa-plus-circle"></i> Open New Account</h1>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-user-tie"></i> Customer Information</div>
+                    <form id="account-form">
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="first-name"><i class="fas fa-user"></i> First Name *</label>
+                                    <input type="text" id="first-name" required>
+                                    <div class="error" id="first-name-error"></div>
+                                </div>
+                            </div>
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="last-name"><i class="fas fa-user"></i> Last Name *</label>
+                                    <input type="text" id="last-name" required>
+                                    <div class="error" id="last-name-error"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="email"><i class="fas fa-envelope"></i> Email Address *</label>
+                                    <input type="email" id="email" required>
+                                    <div class="error" id="email-error"></div>
+                                </div>
+                            </div>
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="phone"><i class="fas fa-phone"></i> Phone Number *</label>
+                                    <input type="tel" id="phone" required>
+                                    <div class="error" id="phone-error"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="dob"><i class="fas fa-calendar-alt"></i> Date of Birth *</label>
+                                    <input type="date" id="dob" required>
+                                    <div class="error" id="dob-error"></div>
+                                </div>
+                            </div>
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="id-type"><i class="fas fa-id-card"></i> ID Type *</label>
+                                    <select id="id-type" required>
+                                        <option value="">Select ID Type</option>
+                                        <option value="passport">Passport</option>
+                                        <option value="national-id">National ID</option>
+                                        <option value="drivers-license">Driver's License</option>
+                                    </select>
+                                    <div class="error" id="id-type-error"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="id-number"><i class="fas fa-id-badge"></i> ID Number *</label>
+                            <input type="text" id="id-number" required>
+                            <div class="error" id="id-number-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address"><i class="fas fa-home"></i> Address *</label>
+                            <textarea id="address" rows="3" required></textarea>
+                            <div class="error" id="address-error"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="account-type"><i class="fas fa-piggy-bank"></i> Account Type *</label>
+                                    <select id="account-type" required>
+                                        <option value="">Select Account Type</option>
+                                        <option value="savings">Savings Account</option>
+                                        <option value="current">Current Account</option>
+                                        <option value="business">Business Account</option>
+                                        <option value="student">Student Account</option>
+                                    </select>
+                                    <div class="error" id="account-type-error"></div>
+                                </div>
+                            </div>
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="initial-deposit"><i class="fas fa-money-bill-wave"></i> Initial Deposit (KES) *</label>
+                                    <input type="number" id="initial-deposit" min="0" step="0.01" required>
+                                    <div class="error" id="initial-deposit-error"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-plus-circle"></i> Open Account</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- View Accounts Page -->
+            <div id="view-accounts-page" class="page">
+                <h1><i class="fas fa-list-alt"></i> View Accounts</h1>
+                
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-search"></i> Search & Filter</div>
+                    <div class="search-container">
+                        <input type="text" id="search-accounts" placeholder="Search by name, email, or account number">
+                        <button id="search-btn" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                    </div>
+                    
+                    <div class="filter-container">
+                        <select id="status-filter">
+                            <option value="">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="verified">Verified</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        
+                        <select id="account-type-filter">
+                            <option value="">All Account Types</option>
+                            <option value="savings">Savings</option>
+                            <option value="current">Current</option>
+                            <option value="business">Business</option>
+                            <option value="student">Student</option>
+                        </select>
+                        
+                        <button id="clear-filters" class="btn btn-danger"><i class="fas fa-times"></i> Clear Filters</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-table"></i> Accounts List</div>
+                    <div class="table-container">
+                        <table id="accounts-table">
+                            <thead>
+                                <tr>
+                                    <th>Account No.</th>
+                                    <th>Customer Name</th>
+                                    <th>Email</th>
+                                    <th>Account Type</th>
+                                    <th>Balance (KES)</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="accounts-table-body">
+                                <!-- Accounts will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMI Calculator Page -->
+            <div id="emi-calculator-page" class="page">
+                <h1><i class="fas fa-calculator"></i> EMI Calculator</h1>
+                
+                <div class="card emi-calculator">
+                    <div class="card-header"><i class="fas fa-calculator"></i> Loan EMI Calculator</div>
+                    <form id="emi-form">
+                        <div class="form-group">
+                            <label for="loan-amount"><i class="fas fa-money-bill-wave"></i> Loan Amount (KES)</label>
+                            <input type="number" id="loan-amount" min="1000" step="100" value="500000" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interest-rate"><i class="fas fa-percentage"></i> Interest Rate (% per year)</label>
+                            <input type="number" id="interest-rate" min="1" max="30" step="0.1" value="12.5" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loan-tenure"><i class="fas fa-calendar-alt"></i> Loan Tenure (months)</label>
+                            <input type="number" id="loan-tenure" min="6" max="360" step="6" value="60" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-calculator"></i> Calculate EMI</button>
+                    </form>
+                    
+                    <div id="emi-result" class="emi-result">
+                        <h3>Your Monthly EMI</h3>
+                        <div class="emi-amount" id="emi-value">KES 0.00</div>
+                        <div class="emi-details">
+                            <div class="emi-detail-item">
+                                <div>Total Interest</div>
+                                <div id="total-interest">KES 0.00</div>
+                            </div>
+                            <div class="emi-detail-item">
+                                <div>Total Payment</div>
+                                <div id="total-payment">KES 0.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audit Logs Page -->
+            <div id="audit-logs-page" class="page">
+                <h1><i class="fas fa-clipboard-list"></i> Audit Logs</h1>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-history"></i> System Activity</div>
+                    <div id="audit-logs-container" class="audit-log">
+                        <!-- Audit logs will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Details Modal -->
+    <div id="account-details-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title"><i class="fas fa-user-circle"></i> Account Details</div>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div id="account-details-content">
+                <!-- Account details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Application State
+    const state = {
+        currentUser: null,
+        accounts: [],
+        auditLogs: JSON.parse(localStorage.getItem('auditLogs')) || [],
+        inactivityTimer: null
+    };
+
+    // DOM Elements
+    const dashboardPage = document.getElementById('dashboard-page');
+    const openAccountPage = document.getElementById('open-account-page');
+    const viewAccountsPage = document.getElementById('view-accounts-page');
+    const emiCalculatorPage = document.getElementById('emi-calculator-page');
+    const auditLogsPage = document.getElementById('audit-logs-page');
+    const accountForm = document.getElementById('account-form');
+    const emiForm = document.getElementById('emi-form');
+    const accountsTableBody = document.getElementById('accounts-table-body');
+    const searchAccountsInput = document.getElementById('search-accounts');
+    const statusFilter = document.getElementById('status-filter');
+    const accountTypeFilter = document.getElementById('account-type-filter');
+    const clearFiltersBtn = document.getElementById('clear-filters');
+    const searchBtn = document.getElementById('search-btn');
+    const accountDetailsModal = document.getElementById('account-details-modal');
+    const accountDetailsContent = document.getElementById('account-details-content');
+    const closeModalBtn = document.querySelector('.close-btn');
+    const logoutBtn = document.getElementById('logout-btn');
+    const recentActivityContainer = document.getElementById('recent-activity');
+    const auditLogsContainer = document.getElementById('audit-logs-container');
+    const totalAccountsElem = document.getElementById('total-accounts');
+    const pendingAccountsElem = document.getElementById('pending-accounts');
+    const verifiedAccountsElem = document.getElementById('verified-accounts');
+    const approvedAccountsElem = document.getElementById('approved-accounts');
+    const currentPageTitle = document.getElementById('current-page-title');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const emiResult = document.getElementById('emi-result');
+    const emiValue = document.getElementById('emi-value');
+    const totalInterest = document.getElementById('total-interest');
+    const totalPayment = document.getElementById('total-payment');
+    const sidebarUserName = document.getElementById('sidebar-user-name');
+    const sidebarUserRole = document.getElementById('sidebar-user-role');
+    const userDisplayName = document.getElementById('user-display-name');
+    const userDisplayRole = document.getElementById('user-display-role');
+
+    // Initialize the application
+    function init() {
+        // Load current user from session storage
+        const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+        if (currentUser) {
+            state.currentUser = currentUser;
+        } else {
+            // If no user in session, redirect to login
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        updateUI();
+        setupEventListeners();
+        loadAccountsFromDB();
+        updateDashboard();
+        loadAuditLogs();
+        resetInactivityTimer(); // Start the inactivity timer
+    }
+
+    // Set up inactivity timer for auto-logout
+    function resetInactivityTimer() {
+        // Clear existing timer
+        if (state.inactivityTimer) {
+            clearTimeout(state.inactivityTimer);
+        }
+        
+        // Set new timer for 2 minutes (120000 ms)
+        state.inactivityTimer = setTimeout(() => {
+            // Logout user due to inactivity
+            alert('You have been logged out due to inactivity.');
+            handleLogout();
+        }, 120000); // 2 minutes in milliseconds
+    }
+
+    // Set up event listeners
+    function setupEventListeners() {
+        // Navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = e.currentTarget.getAttribute('data-page');
+                const pageTitle = e.currentTarget.getAttribute('data-title');
+                
+                showPage(page);
+                currentPageTitle.textContent = pageTitle;
+                
+                // Update active nav link
+                navLinks.forEach(l => l.classList.remove('active'));
+                e.currentTarget.classList.add('active');
+                
+                resetInactivityTimer(); // Reset timer on navigation
+            });
+        });
+
+        // Account form
+        accountForm.addEventListener('submit', handleAccountCreation);
+
+        // EMI form
+        emiForm.addEventListener('submit', handleEMICalculation);
+
+        // Search and filter
+        searchBtn.addEventListener('click', filterAccounts);
+        clearFiltersBtn.addEventListener('click', clearFilters);
+        statusFilter.addEventListener('change', filterAccounts);
+        accountTypeFilter.addEventListener('change', filterAccounts);
+
+        // Modal
+        closeModalBtn.addEventListener('click', () => {
+            accountDetailsModal.classList.remove('active');
+            resetInactivityTimer(); // Reset timer on modal close
+        });
+
+        // Logout
+        logoutBtn.addEventListener('click', handleLogout);
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === accountDetailsModal) {
+                accountDetailsModal.classList.remove('active');
+                resetInactivityTimer(); // Reset timer on modal close
+            }
+        });
+
+        // Reset inactivity timer on user activity
+        document.addEventListener('mousemove', resetInactivityTimer);
+        document.addEventListener('keypress', resetInactivityTimer);
+        document.addEventListener('click', resetInactivityTimer);
+        document.addEventListener('scroll', resetInactivityTimer);
+    }
+
+    // Load accounts from database
+    function loadAccountsFromDB() {
+        fetch('api.php?action=get_accounts')
+            .then(response => response.json())
+            .then(accounts => {
+                state.accounts = accounts;
+                // Also update localStorage for compatibility
+                localStorage.setItem('accounts', JSON.stringify(accounts));
+                
+                // Update UI if on relevant pages
+                if (viewAccountsPage.classList.contains('active')) {
+                    renderAccountsTable();
+                }
+                updateDashboard();
+            })
+            .catch(error => {
+                console.error('Error loading accounts:', error);
+                // Fallback to localStorage if API fails
+                state.accounts = JSON.parse(localStorage.getItem('accounts')) || [];
+            });
+    }
+
+    // Show specific page
+    function showPage(page) {
+        // Hide all pages
+        dashboardPage.classList.remove('active');
+        openAccountPage.classList.remove('active');
+        viewAccountsPage.classList.remove('active');
+        emiCalculatorPage.classList.remove('active');
+        auditLogsPage.classList.remove('active');
+        
+        // Show selected page
+        if (page === 'dashboard') {
+            dashboardPage.classList.add('active');
+            updateDashboard();
+        } else if (page === 'open-account') {
+            openAccountPage.classList.add('active');
+        } else if (page === 'view-accounts') {
+            viewAccountsPage.classList.add('active');
+            renderAccountsTable();
+        } else if (page === 'emi-calculator') {
+            emiCalculatorPage.classList.add('active');
+        } else if (page === 'audit-logs') {
+            auditLogsPage.classList.add('active');
+            loadAuditLogs();
+        }
+    }
+
+    // Update UI based on user state
+    function updateUI() {
+        if (state.currentUser) {
+            // Update user display with actual user data
+            userDisplayName.textContent = state.currentUser.name;
+            
+            // Update role display based on actual role
+            const roleDisplay = state.currentUser.role === 'manager' ? 'Manager' : 'Sales Officer';
+            userDisplayRole.textContent = roleDisplay;
+            
+            // Update sidebar user info
+            sidebarUserName.textContent = state.currentUser.name;
+            sidebarUserRole.textContent = state.currentUser.role === 'manager' ? 'Manager' : 'Sales Officer';
+        }
+    }
+
+    // Check if current user is a manager
+    function isManager() {
+        return state.currentUser && state.currentUser.role === 'manager';
+    }
+
+    // Check if current user is a sales officer
+    function isSalesOfficer() {
+        return state.currentUser && state.currentUser.role === 'sales';
+    }
+
+    // Handle EMI calculation
+    function handleEMICalculation(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const loanAmount = parseFloat(document.getElementById('loan-amount').value);
+        const interestRate = parseFloat(document.getElementById('interest-rate').value);
+        const loanTenure = parseInt(document.getElementById('loan-tenure').value);
+        
+        // Calculate EMI
+        const monthlyInterestRate = interestRate / 12 / 100;
+        const emi = loanAmount * monthlyInterestRate * 
+                    Math.pow(1 + monthlyInterestRate, loanTenure) / 
+                    (Math.pow(1 + monthlyInterestRate, loanTenure) - 1);
+        
+        // Calculate total payment and interest
+        const totalPaymentAmount = emi * loanTenure;
+        const totalInterestAmount = totalPaymentAmount - loanAmount;
+        
+        // Format currency in KES
+        const formatKES = (amount) => {
+            return `KES ${amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')}`;
+        };
+        
+        // Display results
+        emiValue.textContent = formatKES(emi);
+        totalInterest.textContent = formatKES(totalInterestAmount);
+        totalPayment.textContent = formatKES(totalPaymentAmount);
+        
+        // Show result
+        emiResult.classList.add('active');
+        
+        // Log the EMI calculation
+        addAuditLog('EMI_CALCULATED', `EMI calculated for ${formatKES(loanAmount)} at ${interestRate}% for ${loanTenure} months`);
+        
+        resetInactivityTimer(); // Reset timer on form submission
+    }
+
+    // Handle logout
+    function handleLogout() {
+        // Clear inactivity timer
+        if (state.inactivityTimer) {
+            clearTimeout(state.inactivityTimer);
+        }
+        
+        // Add logout to audit log
+        if (state.currentUser) {
+            addAuditLog('LOGOUT', `${state.currentUser.name} logged out`);
+        }
+        
+        // Clear session and redirect to login
+        sessionStorage.removeItem('currentUser');
+        window.location.href = 'index.html';
+    }
+
+    // Handle account creation
+    function handleAccountCreation(e) {
+        e.preventDefault();
+        
+        // Clear previous errors
+        clearErrors();
+        
+        // Get form values
+        const firstName = document.getElementById('first-name').value.trim();
+        const lastName = document.getElementById('last-name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const dob = document.getElementById('dob').value;
+        const idType = document.getElementById('id-type').value;
+        const idNumber = document.getElementById('id-number').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const accountType = document.getElementById('account-type').value;
+        const initialDeposit = parseFloat(document.getElementById('initial-deposit').value);
+        
+        // Validation flags
+        let isValid = true;
+        
+        // Validate first name
+        if (!firstName) {
+            document.getElementById('first-name-error').innerHTML = '<i class="fas fa-exclamation-circle"></i> First name is required';
+            isValid = false;
+        }
+        
+        // Validate last name
+        if (!lastName) {
+            document.getElementById('last-name-error').innerHTML = '<i class="fas fa-exclamation-circle"></i> Last name is required';
+            isValid = false;
+        }
+        
+        // Validate email
+        if (!email) {
+            document.getElementById('email-error').innerHTML = '<i class="fas fa-exclamation-circle"></i> Email is required';
+            isValid = false;
+        } else if (!isValidEmail(email)) {
+            document.getElementById('email-error').innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter a valid email address';
+            isValid = false;
+        }
+        
+        // Validate phone
+        if (!phone) {
+            document.getElementById('phone-error').innerHTML = '<i class="fas fa-exclamation-circle"></i> Phone number is required';
+            isValid = false;
+        } else if (!isValidPhone(phone)) {
+            document.getElementById('phone-error').innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter a valid phone number';
+            isValid = false;
+        }
+        
+        // Validate date of birth
+        if (!dob) {
+            document.getElementById('dob-error').innerHTML = '<i class="fas fa-exclamation-circle"></i> Date of birth is required';
+            isValid = false;
+        } else if (!isValidAge(dob)) {
+            document.getElementById('dob-error').innerHTML = '<i class="fas fa-exclamation-circle"></i> Customer must be at least 18 years old';
+            isValid = false;
+        }
+        
+        // Validate ID type
+        if (!idType) {
+            document.getElementById('id-type-error').innerHTML = '<i class="fas fa-exclamation-circle"></i> ID type is required';
+            isValid = false;
+        }
+        
+        // Validate ID number
+        if (!idNumber) {
+            document.getElementById('id-number-error').innerHTML = '<i class="fas fa-exclamation-circle"></i> ID number is required';
+            isValid = false;
+        }
+        
+        // Validate address
+        if (!address) {
+            document.getElementById('address-error').innerHTML = '<i class="fas fa-exclamation-circle"></i> Address is required';
+            isValid = false;
+        }
+        
+        // Validate account type
+        if (!accountType) {
+            document.getElementById('account-type-error').innerHTML = '<i class="fas fa-exclamation-circle"></i> Account type is required';
+            isValid = false;
+        }
+        
+        // Validate initial deposit
+        if (!initialDeposit || initialDeposit < 0) {
+            document.getElementById('initial-deposit-error').innerHTML = '<i class="fas fa-exclamation-circle"></i> Valid initial deposit is required';
+            isValid = false;
+        }
+        
+        // If validation passed, create account via API
+        if (isValid) {
+            // Show loading state
+            const submitBtn = accountForm.querySelector('button');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            submitBtn.disabled = true;
+
+            // Send data to API
+            fetch('api.php?action=save_account', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    firstName: firstName,
+                    lastName: lastName,
+                    email: email,
+                    phone: phone,
+                    dob: dob,
+                    idType: idType,
+                    idNumber: idNumber,
+                    address: address,
+                    accountType: accountType,
+                    initialDeposit: initialDeposit,
+                    status: 'pending'
+                })
+            })
+            .then(response => {
+                // First, check if response is JSON
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    return response.text().then(text => {
+                        throw new Error(`Server returned non-JSON: ${text.substring(0, 100)}`);
+                    });
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+                
+                // Show success message
+                alert(`Account created successfully! Account Number: ${data.accountNumber}`);
+                
+                // Reset form
+                accountForm.reset();
+                
+                // Reload accounts from database
+                loadAccountsFromDB();
+                
+                // Log the account creation
+                addAuditLog('ACCOUNT_CREATED', `Account ${data.accountNumber} created for ${firstName} ${lastName}`);
+            })
+            .catch(error => {
+                console.error('Error creating account:', error);
+                alert('Error creating account: ' + error.message);
+            })
+            .finally(() => {
+                // Restore button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+        
+        resetInactivityTimer(); // Reset timer on form submission
+    }
+
+    // Clear form errors
+    function clearErrors() {
+        document.querySelectorAll('.error').forEach(error => {
+            error.textContent = '';
+        });
+    }
+
+    // Validate email format
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+
+    // Validate phone format (basic validation)
+    function isValidPhone(phone) {
+        const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+        return phoneRegex.test(phone.replace(/[-\s\(\)]/g, ''));
+    }
+
+    // Validate age (must be at least 18)
+    function isValidAge(dob) {
+        const birthDate = new Date(dob);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        
+        return age >= 18;
+    }
+
+    // Render accounts table
+    function renderAccountsTable(filteredAccounts = null) {
+        const accountsToRender = filteredAccounts || state.accounts;
+        
+        accountsTableBody.innerHTML = '';
+        
+        if (accountsToRender.length === 0) {
+            accountsTableBody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No accounts found</td></tr>';
+            return;
+        }
+        
+        accountsToRender.forEach(account => {
+            const row = document.createElement('tr');
+            
+            // Determine status class
+            let statusClass = '';
+            let statusIcon = '';
+            if (account.status === 'pending') {
+                statusClass = 'status-pending';
+                statusIcon = '<i class="fas fa-clock"></i>';
+            } else if (account.status === 'verified') {
+                statusClass = 'status-verified';
+                statusIcon = '<i class="fas fa-check-circle"></i>';
+            } else if (account.status === 'approved') {
+                statusClass = 'status-approved';
+                statusIcon = '<i class="fas fa-thumbs-up"></i>';
+            } else if (account.status === 'rejected') {
+                statusClass = 'status-rejected';
+                statusIcon = '<i class="fas fa-times-circle"></i>';
+            }
+            
+            // Format balance in KES
+            const formatKES = (amount) => {
+                return `KES ${parseFloat(amount).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')}`;
+            };
+            
+            // Create action buttons based on user role
+            let actionButtons = '';
+            
+            // All users can view account details
+            actionButtons += `<button class="btn btn-primary view-account-btn" data-id="${account.id}"><i class="fas fa-eye"></i> View</button>`;
+            
+            // Only managers can verify and approve accounts
+            if (isManager()) {
+                // Add verify button when account is pending
+                if (account.status === 'pending') {
+                    actionButtons += `<button class="btn btn-success verify-account-btn" data-id="${account.id}"><i class="fas fa-check"></i> Verify</button>`;
+                }
+                
+                // Add approve button when account is verified
+                if (account.status === 'verified') {
+                    actionButtons += `<button class="btn btn-success approve-account-btn" data-id="${account.id}"><i class="fas fa-thumbs-up"></i> Approve</button>`;
+                }
+            }
+            
+            row.innerHTML = `
+                <td>${account.account_number || account.accountNumber}</td>
+                <td>${account.first_name} ${account.last_name}</td>
+                <td>${account.email}</td>
+                <td>${account.account_type.charAt(0).toUpperCase() + account.account_type.slice(1)}</td>
+                <td>${formatKES(account.balance)}</td>
+                <td><span class="status ${statusClass}">${statusIcon} ${account.status.toUpperCase()}</span></td>
+                <td>
+                    <div class="action-buttons">
+                        ${actionButtons}
+                    </div>
+                </td>
+            `;
+            
+            accountsTableBody.appendChild(row);
+        });
+        
+        // Add event listeners to view buttons
+        document.querySelectorAll('.view-account-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const accountId = parseInt(btn.getAttribute('data-id'));
+                showAccountDetails(accountId);
+                resetInactivityTimer(); // Reset timer on button click
+            });
+        });
+        
+        // Add event listeners to verify buttons
+        document.querySelectorAll('.verify-account-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const accountId = parseInt(btn.getAttribute('data-id'));
+                verifyAccount(accountId);
+                resetInactivityTimer(); // Reset timer on button click
+            });
+        });
+        
+        // Add event listeners to approve buttons
+        document.querySelectorAll('.approve-account-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const accountId = parseInt(btn.getAttribute('data-id'));
+                approveAccount(accountId);
+                resetInactivityTimer(); // Reset timer on button click
+            });
+        });
+    }
+
+    // Show account details in modal
+    function showAccountDetails(accountId) {
+        const account = state.accounts.find(acc => acc.id === accountId);
+        
+        if (!account) return;
+        
+        // Format currency in KES
+        const formatKES = (amount) => {
+            return `KES ${parseFloat(amount).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')}`;
+        };
+        
+        accountDetailsContent.innerHTML = `
+            <div class="form-group">
+                <label><i class="fas fa-id-card"></i> Account Number:</label>
+                <p><strong>${account.account_number || account.accountNumber}</strong></p>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> First Name:</label>
+                        <p>${account.first_name}</p>
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Last Name:</label>
+                        <p>${account.last_name}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email:</label>
+                        <p>${account.email}</p>
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Phone:</label>
+                        <p>${account.phone || 'N/A'}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-alt"></i> Date of Birth:</label>
+                        <p>${account.dob ? new Date(account.dob).toLocaleDateString() : 'N/A'}</p>
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label><i class="fas fa-id-card"></i> ID Type:</label>
+                        <p>${account.id_type || 'N/A'}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-id-badge"></i> ID Number:</label>
+                <p>${account.id_number || 'N/A'}</p>
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-home"></i> Address:</label>
+                <p>${account.address || 'N/A'}</p>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label><i class="fas fa-piggy-bank"></i> Account Type:</label>
+                        <p>${account.account_type.charAt(0).toUpperCase() + account.account_type.slice(1)}</p>
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label><i class="fas fa-money-bill-wave"></i> Balance:</label>
+                        <p>${formatKES(account.balance)}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label><i class="fas fa-info-circle"></i> Status:</label>
+                        <p><span class="status ${getStatusClass(account.status)}">${getStatusIcon(account.status)} ${account.status.toUpperCase()}</span></p>
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-plus"></i> Created Date:</label>
+                        <p>${account.created_at ? new Date(account.created_at).toLocaleString() : 'N/A'}</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        accountDetailsModal.classList.add('active');
+    }
+
+    // Get status class for display
+    function getStatusClass(status) {
+        if (status === 'pending') return 'status-pending';
+        else if (status === 'verified') return 'status-verified';
+        else if (status === 'approved') return 'status-approved';
+        else if (status === 'rejected') return 'status-rejected';
+        return '';
+    }
+
+    // Get status icon for display
+    function getStatusIcon(status) {
+        if (status === 'pending') return '<i class="fas fa-clock"></i>';
+        else if (status === 'verified') return '<i class="fas fa-check-circle"></i>';
+        else if (status === 'approved') return '<i class="fas fa-thumbs-up"></i>';
+        else if (status === 'rejected') return '<i class="fas fa-times-circle"></i>';
+        return '';
+    }
+
+    // Verify account
+    function verifyAccount(accountId) {
+        updateAccountStatus(accountId, 'verified', 'ACCOUNT_VERIFIED');
+    }
+
+    // Approve account
+    function approveAccount(accountId) {
+        updateAccountStatus(accountId, 'approved', 'ACCOUNT_APPROVED');
+    }
+
+    // Update account status via API
+    function updateAccountStatus(accountId, status, action) {
+        fetch('api.php?action=update_account_status', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                accountId: accountId,
+                status: status
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                throw new Error(data.error);
+            }
+            
+            // Reload accounts from database
+            loadAccountsFromDB();
+            
+            // Log the action
+            const account = state.accounts.find(acc => acc.id === accountId);
+            if (account) {
+                addAuditLog(action, `Account ${account.account_number || account.accountNumber} ${status} by ${state.currentUser.name}`);
+            }
+            
+            alert(`Account status updated to ${status}`);
+        })
+        .catch(error => {
+            console.error('Error updating account status:', error);
+            alert('Error updating account status: ' + error.message);
+        });
+    }
+
+    // Filter accounts based on search and filters
+    function filterAccounts() {
+        const searchTerm = searchAccountsInput.value.toLowerCase();
+        const statusFilterValue = statusFilter.value;
+        const accountTypeFilterValue = accountTypeFilter.value;
+        
+        let filteredAccounts = state.accounts;
+        
+        // Apply search filter
+        if (searchTerm) {
+            filteredAccounts = filteredAccounts.filter(account => 
+                account.first_name.toLowerCase().includes(searchTerm) ||
+                account.last_name.toLowerCase().includes(searchTerm) ||
+                account.email.toLowerCase().includes(searchTerm) ||
+                (account.account_number && account.account_number.toLowerCase().includes(searchTerm))
+            );
+        }
+        
+        // Apply status filter
+        if (statusFilterValue) {
+            filteredAccounts = filteredAccounts.filter(account => 
+                account.status === statusFilterValue
+            );
+        }
+        
+        // Apply account type filter
+        if (accountTypeFilterValue) {
+            filteredAccounts = filteredAccounts.filter(account => 
+                account.account_type === accountTypeFilterValue
+            );
+        }
+        
+        renderAccountsTable(filteredAccounts);
+        resetInactivityTimer(); // Reset timer on filter action
+    }
+
+    // Clear all filters
+    function clearFilters() {
+        searchAccountsInput.value = '';
+        statusFilter.value = '';
+        accountTypeFilter.value = '';
+        renderAccountsTable();
+        resetInactivityTimer(); // Reset timer on clear filters
+    }
+
+    // Update dashboard statistics
+    function updateDashboard() {
+        const totalAccounts = state.accounts.length;
+        const pendingAccounts = state.accounts.filter(acc => acc.status === 'pending').length;
+        const verifiedAccounts = state.accounts.filter(acc => acc.status === 'verified').length;
+        const approvedAccounts = state.accounts.filter(acc => acc.status === 'approved').length;
+        
+        totalAccountsElem.textContent = totalAccounts;
+        pendingAccountsElem.textContent = pendingAccounts;
+        verifiedAccountsElem.textContent = verifiedAccounts;
+        approvedAccountsElem.textContent = approvedAccounts;
+        
+        // Update recent activity
+        updateRecentActivity();
+    }
+
+    // Update recent activity on dashboard
+    function updateRecentActivity() {
+        // Get recent logs (last 10)
+        const recentLogs = [...state.auditLogs]
+            .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+            .slice(0, 10);
+        
+        recentActivityContainer.innerHTML = '';
+        
+        if (recentLogs.length === 0) {
+            recentActivityContainer.innerHTML = '<div class="log-entry">No recent activity</div>';
+            return;
+        }
+        
+        recentLogs.forEach(log => {
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.innerHTML = `
+                <div class="log-time"><i class="far fa-clock"></i> ${new Date(log.timestamp).toLocaleString()}</div>
+                <div class="log-action">${log.action}: ${log.details}</div>
+            `;
+            recentActivityContainer.appendChild(logEntry);
+        });
+    }
+
+    // Load audit logs
+    function loadAuditLogs() {
+        auditLogsContainer.innerHTML = '';
+        
+        if (state.auditLogs.length === 0) {
+            auditLogsContainer.innerHTML = '<div class="log-entry">No audit logs available</div>';
+            return;
+        }
+        
+        // Sort logs by timestamp (newest first)
+        const sortedLogs = [...state.auditLogs].sort((a, b) => 
+            new Date(b.timestamp) - new Date(a.timestamp)
+        );
+        
+        sortedLogs.forEach(log => {
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.innerHTML = `
+                <div class="log-time"><i class="far fa-clock"></i> ${new Date(log.timestamp).toLocaleString()}</div>
+                <div class="log-action">${log.action}: ${log.details}</div>
+            `;
+            auditLogsContainer.appendChild(logEntry);
+        });
+    }
+
+    // Add audit log
+    function addAuditLog(action, details) {
+        const log = {
+            id: Date.now(),
+            action,
+            details,
+            timestamp: new Date().toISOString(),
+            user: state.currentUser ? state.currentUser.name : 'Unknown'
+        };
+        
+        state.auditLogs.push(log);
+        localStorage.setItem('auditLogs', JSON.stringify(state.auditLogs));
+        
+        // Update recent activity if on dashboard
+        if (dashboardPage.classList.contains('active')) {
+            updateRecentActivity();
+        }
+    }
+
+    // Initialize the application when DOM is loaded
+    document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
